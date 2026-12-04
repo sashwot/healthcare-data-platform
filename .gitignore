@@ -1,0 +1,20 @@
+# Virtual environment
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Credentials
+.env
+credentials.json
+service-account.json
+application_default_credentials.json
+*service-account*.json
+
+# macOS
+.DS_Store

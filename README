@@ -1,0 +1,61 @@
+# Healthcare Data Engineering Platform
+
+## Project Overview
+
+An end-to-end healthcare data engineering pipeline that extracts provisional mortality data from the Centers for Disease Control and Prevention (CDC), transforms and validates records using Python and Pandas, and loads the processed dataset into Google BigQuery for SQL-based healthcare analytics.
+
+## Architecture
+
+CDC Data API → Python ETL → Data Quality Validation → Google BigQuery → SQL Analytics
+
+## Technology Stack
+
+- Python
+- Pandas
+- Google Cloud Platform
+- Google BigQuery
+- SQL
+- Jupyter Notebook
+- Git and GitHub
+
+## ETL Pipeline
+
+**Extract:** Retrieve weekly mortality records from the CDC public data API.
+
+**Transform:** Standardize column names, validate data types, identify duplicate records, analyze missing values, detect outliers, and prepare analytical datasets.
+
+**Load:** Upload processed records to Google BigQuery and validate the resulting table.
+
+## Database Access
+
+Google BigQuery:
+
+- Project: `healthcare-data-platform-1234`
+- Dataset: `healthcare_staging`
+- Table: `cdc_weekly_deaths`
+
+[Open the BigQuery Console](https://console.cloud.google.com/bigquery)
+
+The dataset is intended to be available through read-only sharing. Users must authenticate with Google Cloud and use their own query execution project.
+
+## Data Source
+
+[CDC Weekly Provisional Counts of Deaths by State and Select Causes](https://data.cdc.gov/National-Center-for-Health-Statistics/Weekly-Provisional-Counts-of-Deaths-by-State-and-S/muzy-jte6/about_data)
+
+## Data Quality and Limitations
+
+Missing mortality values may represent suppressed counts. Any imputed values are analytical estimates and should not be interpreted as officially reported CDC mortality counts.
+
+National and jurisdiction-level records must be analyzed separately to prevent double counting.
+
+## Reproducibility
+
+Clone the repository, create a Python virtual environment, install the dependencies listed in `requirements.txt`, and configure Google Cloud Application Default Credentials before running the ETL notebook.
+
+## Project Objectives
+
+- Develop a reproducible healthcare ETL pipeline.
+- Implement data cleaning and quality validation.
+- Integrate Python with a cloud data warehouse.
+- Enable SQL-based mortality analysis.
+- Demonstrate practical healthcare data engineering skills.
