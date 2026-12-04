@@ -171,3 +171,106 @@ flowchart TD
 ```
 
 ![alt text](etl_architecture.png)
+
+## Access the BigQuery Database
+
+The transformed CDC healthcare dataset is hosted in Google BigQuery, enabling users to perform SQL-based mortality analysis without running the entire ETL pipeline locally.
+
+### Database Information
+
+| Component | Details |
+|---|---|
+| Cloud Platform | Google Cloud Platform |
+| Data Warehouse | Google BigQuery |
+| Project ID | `healthcare-data-platform-1234` |
+| Dataset | `healthcare_staging` |
+| Table | `cdc_weekly_deaths` |
+| Location | US |
+| Access Type | Read-only |
+
+### Step 1: Open Google BigQuery
+
+Visit the [Google BigQuery Console](https://console.cloud.google.com/bigquery) and sign in using your Google account.
+
+### Step 2: Select a Google Cloud Project
+
+Select your own Google Cloud project or create a new project using BigQuery Sandbox.
+
+BigQuery Sandbox allows users to execute queries within its free usage limits without providing billing information.
+
+### Step 3: Access the Healthcare Dataset
+
+Open the [CDC Weekly Deaths Table](https://console.cloud.google.com/bigquery?p=healthcare-data-platform-1234&d=healthcare_staging&t=cdc_weekly_deaths&page=table).
+
+Alternatively, locate the dataset using the following information:
+
+- **Project:** healthcare-data-platform-1234
+- **Dataset:** healthcare_staging
+- **Table:** cdc_weekly_deaths
+
+### Step 4: Execute SQL Queries
+
+Click **SQL query** or **Compose new query** in the BigQuery Console.
+
+Copy and execute any of the following SQL queries using your own Google Cloud project.
+
+**Preview the dataset**
+
+```sql
+SELECT *
+FROM `healthcare-data-platform-1234.healthcare_staging.cdc_weekly_deaths`
+LIMIT 100;
+```
+
+**Count total records**
+
+```sql
+SELECT COUNT(*) AS total_records
+FROM `healthcare-data-platform-1234.healthcare_staging.cdc_weekly_deaths`;
+```
+
+**Analyze mortality by jurisdiction**
+
+```sql
+SELECT
+    jurisdiction_of_occurrence,
+    SUM(all_cause) AS total_deaths
+FROM `healthcare-data-platform-1234.healthcare_staging.cdc_weekly_deaths`
+WHERE jurisdiction_of_occurrence != 'United States'
+GROUP BY jurisdiction_of_occurrence
+ORDER BY total_deaths DESC;
+```
+
+**Analyze annual mortality trends**
+
+```sql
+SELECT
+    mmwr_year,
+    SUM(all_cause) AS total_deaths
+FROM `healthcare-data-platform-1234.healthcare_staging.cdc_weekly_deaths`
+WHERE jurisdiction_of_occurrence = 'United States'
+GROUP BY mmwr_year
+ORDER BY mmwr_year;
+```
+
+### Step 5: View and Export Results
+
+After executing a query, users can:
+
+- View query results directly in BigQuery.
+- Export results as CSV or JSON.
+- Save SQL queries for future analysis.
+- Connect the dataset to compatible data visualization tools.
+
+### Access Requirements
+
+- A valid Google account.
+- A Google Cloud project with permission to execute BigQuery queries.
+- Read-only permission to the healthcare dataset.
+- No access to the repository owner's private credentials is required.
+
+### Data Limitations
+
+This project uses BigQuery Sandbox, where tables are subject to a 60-day expiration policy.
+
+Missing mortality counts that have been imputed represent analytical estimates rather than official CDC-reported values. National and jurisdiction-level records should be analyzed separately to avoid double counting.
