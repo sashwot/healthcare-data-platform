@@ -59,3 +59,115 @@ Clone the repository, create a Python virtual environment, install the dependenc
 - Integrate Python with a cloud data warehouse.
 - Enable SQL-based mortality analysis.
 - Demonstrate practical healthcare data engineering skills.
+
+## System Architecture
+
+The project implements a traditional Extract, Transform,
+and Load (ETL) architecture using Python, Pandas,
+and Google BigQuery.
+
+```mermaid
+flowchart TD
+    A["CDC Public Data API"] --> B["Extract — Python / Pandas"]
+    B --> C[("Raw CSV Data")]
+    C --> D["Transform — Pandas"]
+
+    subgraph ETL["Data Transformation and Quality"]
+        D --> E["Column Standardization"]
+        E --> F["Duplicate Detection"]
+        F --> G["Data Type Conversion"]
+        G --> H["Missing Value Analysis"]
+        H --> I["Outlier and Skewness Analysis"]
+        I --> J["Data Cleaning and Imputation"]
+        J --> K["Data Validation"]
+    end
+
+    K --> L[("Cleaned DataFrame")]
+    L --> M["Load — BigQuery Python Client"]
+
+    subgraph GCP["Google Cloud Platform"]
+        M --> N[("BigQuery Data Warehouse")]
+        N --> O["SQL Analytics"]
+    end
+
+    O --> P["Healthcare Insights"]
+    O -.-> Q["Looker Studio — Optional"]
+
+    R["GitHub Repository"] -.-> B
+    R -.-> D
+    R -.-> M
+    R -.-> S["README and SQL Scripts"]
+    S -.-> T["Recruiters and Developers"]
+    N -->|Read-only access| T
+
+    classDef source fill:#e0f2fe,stroke:#0284c7,color:#075985
+    classDef process fill:#fef3c7,stroke:#d97706,color:#78350f
+    classDef cloud fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    classDef output fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef github fill:#e5e7eb,stroke:#6b7280,color:#111827
+
+    class A,B,C source
+    class D,E,F,G,H,I,J,K,L process
+    class M,N,O cloud
+    class P,Q,T output
+    class R,S github
+```
+
+### Architecture Components
+
+| Layer | Technology | Responsibility |
+|---|---|---|
+| Data Source | CDC API | Public healthcare data |
+| Extraction | Python | Data ingestion |
+| Raw Storage | CSV | Original data preservation |
+| Transformation | Pandas | Data cleaning and preprocessing |
+| Data Quality | Python, NumPy | Statistical analysis and validation |
+| Loading | BigQuery Python Client | Cloud data ingestion |
+| Data Warehouse | Google BigQuery | Analytical data storage |
+| Analytics | SQL | Healthcare mortality analysis |
+| Version Control | GitHub | Source code and documentation |
+
+## ETL Architecture
+
+```mermaid
+flowchart TD
+    A[CDC Public Data API]
+
+    subgraph E["EXTRACT — Python"]
+        B[Retrieve CDC Data]
+        C[(Raw CSV Data)]
+        B --> C
+    end
+
+    subgraph T["TRANSFORM — Pandas"]
+        D[Standardize Column Names]
+        E1[Detect Duplicates]
+        F[Convert Data Types]
+        G[Analyze Missing Values]
+        H[Analyze Outliers and Skewness]
+        I[Clean and Impute Data]
+        J[Validate Data Quality]
+        K[(Cleaned DataFrame)]
+
+        D --> E1 --> F --> G --> H --> I --> J --> K
+    end
+
+    subgraph L["LOAD — Google Cloud Platform"]
+        M[BigQuery Python Client]
+        N[(BigQuery Data Warehouse)]
+        O[Validate Loaded Records]
+
+        M --> N --> O
+    end
+
+    A --> B
+    C --> D
+    K --> M
+    O --> P[SQL Analytics]
+
+    style E fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    style T fill:#fef3c7,stroke:#d97706,color:#78350f
+    style L fill:#dcfce7,stroke:#16a34a,color:#14532d
+```
+
+![alt text](etl_architecture.png)
